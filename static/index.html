@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard — Email Threat Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Top nav ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      PhishGuard
+    </div>
+    <div class="nav-meta">Email Threat Analyzer &nbsp;·&nbsp; v1.0</div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">Rule-Based Detection Engine</span>
+      <h1>Is this email trying to<br /><em>deceive you?</em></h1>
+      <p>Paste any email below. PhishGuard scans for deceptive language, urgency tactics, brand impersonation, suspicious links, and more — and gives you a clear threat report.</p>
+    </div>
+  </section>
+
+  <!-- ── Main app ─────────────────────────────────────────────────────── -->
+  <main class="app-shell">
+
+    <!-- Input panel -->
+    <div class="panel input-panel">
+      <div class="panel-header">
+        <span class="panel-tag">INPUT</span>
+        <span class="panel-title">Paste Email Content</span>
+      </div>
+
+      <textarea
+        id="emailInput"
+        placeholder="Paste the full email text here — subject line, body, any links…"
+        spellcheck="false"
+      ></textarea>
+
+      <div class="input-footer">
+        <span id="charCount" class="char-count">0 characters</span>
+        <button id="clearBtn" class="btn-ghost" onclick="clearInput()">Clear</button>
+        <button id="analyzeBtn" class="btn-primary" onclick="runAnalysis()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span id="btnLabel">Analyze Email</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Result panel (hidden until result arrives) -->
+    <div id="resultPanel" class="panel result-panel hidden">
+
+      <!-- Verdict header -->
+      <div id="verdictHeader" class="verdict-header">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div class="verdict-text">
+          <p class="verdict-risk" id="verdictRisk"></p>
+          <h2 id="verdictLabel"></h2>
+        </div>
+      </div>
+
+      <!-- Risk meter -->
+      <div class="risk-meter-wrap">
+        <div class="risk-meter-labels">
+          <span>Safe</span><span>Suspicious</span><span>Dangerous</span>
+        </div>
+        <div class="risk-track">
+          <div class="risk-fill" id="riskFill"></div>
+          <div class="risk-thumb" id="riskThumb"></div>
+        </div>
+        <p class="risk-score-label">Threat Score: <strong id="scoreVal"></strong> / 100</p>
+      </div>
+
+      <!-- Signals -->
+      <div class="signals-wrap" id="signalsWrap">
+        <p class="signals-heading">Detection Signals</p>
+        <ul class="signals-list" id="signalsList"></ul>
+      </div>
+
+      <!-- Clean state -->
+      <div id="cleanState" class="clean-state hidden">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <p>No suspicious patterns detected. This email appears legitimate.</p>
+      </div>
+
+      <button class="btn-ghost btn-recheck" onclick="clearResult()">← Analyze another email</button>
+    </div>
+
+    <!-- Sample emails for demo -->
+    <div class="samples-bar">
+      <span class="samples-label">Try a sample:</span>
+      <button class="sample-chip" onclick="loadSample('phishing')">Phishing example</button>
+      <button class="sample-chip" onclick="loadSample('legit')">Legitimate example</button>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>PhishGuard &nbsp;·&nbsp; MCA Final Year Project &nbsp;·&nbsp; Rule-based static analysis, no external APIs</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
