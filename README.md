@@ -1,6 +1,6 @@
 # PhishGuard — Email Threat Analyzer
 
-A web-based phishing email detection tool built as part of my MCA final year project. The idea came from how often people fall for phishing scams simply because they can't spot the warning signs. This tool helps by automatically flagging those patterns in any suspicious email.
+A web-based phishing email detection tool built as part of my MCA  project. The idea came from how often people fall for phishing scams simply because they can't spot the warning signs. This tool helps by automatically flagging those patterns in any suspicious email.
 
 No machine learning, no paid APIs, no database — just a clean rule-based engine running on Python Flask.
 
@@ -13,12 +13,6 @@ You paste the email text, click **Analyze Email**, and the app gives you:
 - A clear verdict — **Phishing**, **Suspicious**, or **Legitimate**
 - A visual threat score (0–100) on a risk meter
 - A breakdown of exactly which signals triggered the alert — deceptive language, urgency tactics, brand impersonation, suspicious links, and more
-
----
-
-## Screenshots
-
-> *(Add a screenshot of the UI here after running the project locally)*
 
 ---
 
